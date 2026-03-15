@@ -1,0 +1,30 @@
+# AstrologyBot — Google Services (Container 6)
+# Handles all Gemini integrations: Live API, image generation, ADK chat/reading/monthly
+
+# ── Web framework ─────────────────────────────────────────────────────────────
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+
+# ── HTTP + WebSocket ──────────────────────────────────────────────────────────
+httpx>=0.25.0
+websockets>=12.0
+
+# ── Google Gemini SDK ─────────────────────────────────────────────────────────
+# Core SDK — used for Gemini Live (palm reading) and image generation
+google-genai>=1.0.0
+
+# ── Google Agent Development Kit ─────────────────────────────────────────────
+# ADK — Agent, ParallelAgent, SequentialAgent, FunctionTool, Runner,
+#        DatabaseSessionService, callbacks
+# Pulls in google-generativeai and other Google AI dependencies automatically
+google-adk>=0.1.0
+
+# ── Database (for ADK DatabaseSessionService) ─────────────────────────────────
+# pg8000: pure-Python Postgres driver required by ADK's DatabaseSessionService
+# Uses SQLAlchemy connection string: postgresql+pg8000://user:pass@host/db
+pg8000>=1.31.0
+sqlalchemy>=2.0.0
+
+# ── DB access for /readings/save callback ────────────────────────────────────
+psycopg2-binary>=2.9.9

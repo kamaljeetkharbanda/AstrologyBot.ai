@@ -1,0 +1,21 @@
+# AstrologyBot.ai — Competition Setup
+# The first AI that reads your palm AND your birth chart together — live.
+#
+# Quick start:
+#   1. cp .env.example .env  (fill in your keys)
+#   2. docker compose up -d
+#   3. curl http://localhost:8004/health
+
+services:
+  google-services:
+    build: ./google-services
+    container_name: astrologybot-google
+    ports:
+      - "8004:8004"
+    environment:
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      AGENT_URL: ${AGENT_URL}
+      IMAGE_MODEL: ${IMAGE_MODEL:-gemini-3-pro-image-preview}
+      LIVE_MODEL: ${LIVE_MODEL:-gemini-2.5-flash-native-audio-preview-12-2025}
+      VOICE_NAME: ${VOICE_NAME:-Aoede}
+    restart: unless-stopped
